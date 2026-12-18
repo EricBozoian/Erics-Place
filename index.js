@@ -88,6 +88,17 @@ const statusLine = byId('status');
 const fallback = () => { statusLine.textContent = 'Open song above'; };
 const loading = setTimeout(fallback, 12000);
 window.onYouTubeIframeAPIReady = () => {
+  let triedMuted = false;
+  let manual = false;
+  const play = byId('play');
+  function mutedStart(target) {
+    if (manual || triedMuted || target.getPlayerState() === 1) return;
+    triedMuted = true;
+    target.mute();
+    target.playVideo();
+    play.textContent = 'Sound on';
+    statusLine.textContent = 'Muted';
+  }
   new YT.Player('player', {
     videoId: 'ezoOnI95BpE',
     playerVars: { autoplay: 1, playsinline: 1, origin: location.origin, rel: 0 },
@@ -95,14 +106,39 @@ window.onYouTubeIframeAPIReady = () => {
       onReady({target}) {
         clearTimeout(loading);
         byId('play').disabled = byId('pause').disabled = false;
-        byId('play').onclick = () => { target.unMute(); target.playVideo(); };
-        byId('pause').onclick = () => target.pauseVideo();
+        play.onclick = () => {
+          manual = true;
+          target.unMute();
+          target.playVideo();
+          play.textContent = '▶ Play';
+          statusLine.textContent = target.getPlayerState() === 1 ? 'Playing' : 'Loading…';
+          setTimeout(() => {
+            if (target.getPlayerState() !== 1 && statusLine.textContent === 'Loading…') fallback();
+          }, 6000);
+        };
+        byId('pause').onclick = () => { manual = true; target.pauseVideo(); };
         statusLine.textContent = 'Press Play';
         target.playVideo();
+        setTimeout(() => {
+          if ([-1,5].includes(target.getPlayerState())) mutedStart(target);
+        }, 3000);
       },
-      onAutoplayBlocked() { statusLine.textContent = 'Press Play'; },
+      onAutoplayBlocked({target}) {
+        if (!manual && !triedMuted) mutedStart(target);
+        else {
+          play.textContent = '▶ Play';
+          statusLine.textContent = 'Press Play';
+        }
+      },
       onError: fallback,
-      onStateChange({data}) {
+      onStateChange({data, target}) {
+        if (data === 2 || data === 0) manual = true;
+        if (data === 1 && target.isMuted()) {
+          play.textContent = 'Sound on';
+          statusLine.textContent = 'Muted';
+          return;
+        }
+        if ([0,1,2].includes(data)) play.textContent = '▶ Play';
         statusLine.textContent = ({0:'Ended',1:'Playing',2:'Paused',3:'Loading…'})[data] || 'Press Play';
       }
     }
