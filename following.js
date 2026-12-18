@@ -22,7 +22,7 @@ const key = source => 'erics-place-v1:' + source;
 function valid(item, domain) {
   try {
     const url = new URL(item.link);
-    return url.protocol === 'https:' && ['news.google.com',domain,'www.'+domain].includes(url.hostname)
+    return url.protocol === 'https:' && (['news.google.com',domain,'www.'+domain].includes(url.hostname) || (domain === 'bbc.com' && url.hostname === 'www.bbc.co.uk'))
       && typeof item.title === 'string' && item.title.trim() && Number.isFinite(item.date);
   } catch { return false; }
 }
@@ -56,12 +56,25 @@ filters.forEach(button => button.onclick = () => {
   render();
 });
 
+const directFeeds = {
+  'bbc.com':'https://feeds.bbci.co.uk/news/rss.xml',
+  'propublica.org':'https://www.propublica.org/feeds/propublica/main',
+  'motherjones.com':'https://www.motherjones.com/feed/',
+  'theintercept.com':'https://theintercept.com/feed/?rss',
+  'wired.com':'https://www.wired.com/feed/rss',
+  'outsideonline.com':'https://www.outsideonline.com/feed/',
+  'gearjunkie.com':'https://gearjunkie.com/feed',
+  '404media.co':'https://www.404media.co/rss/'
+};
 async function readFeed(domain) {
   const feed = 'https://news.google.com/rss/search?q=site%3A'+domain+'&hl=en-US&gl=US&ceid=US:en';
-  const encoded = encodeURIComponent(feed);
-  for (const endpoint of ['https://api.rss2json.com/v1/api.json?rss_url=', 'https://api.allorigins.win/raw?url=']) {
+  const rss = 'https://api.rss2json.com/v1/api.json?rss_url=';
+  const xmlReader = 'https://api.allorigins.win/raw?url=';
+  const direct = directFeeds[domain];
+  const routes = direct ? [[rss,direct],[rss,feed],[xmlReader,direct]] : [[rss,feed],[xmlReader,feed]];
+  for (const [endpoint,source] of routes) {
     try {
-      const response = await fetch(endpoint+encoded, {cache:'no-store',signal:AbortSignal.timeout(9000)});
+      const response = await fetch(endpoint+encodeURIComponent(source), {cache:'no-store',signal:AbortSignal.timeout(14000)});
       if (!response.ok) continue;
       let items;
       if (endpoint.includes('rss2json')) {
@@ -97,13 +110,13 @@ async function update() {
       render();
       try { localStorage.setItem(key(source), JSON.stringify(results[source])); } catch {}
     } catch {
-      errors.push(source + (results[source]?.length ? ' showing saved headlines.' : ' unavailable. See source links.'));
+      errors.push(source);
     }
   }
   await Promise.all(Array.from({length:4}, async () => {
     while (queue.length) await load(queue.shift());
   }));
-  notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · Refreshes every 15 minutes. ' + errors.join(' ');
+  notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · Refreshes every 15 minutes. ' + (errors.length ? 'Could not update ' + errors.join(', ') + '. Saved stories shown where available.' : '');
   refresh.disabled = false;
   render();
 }
