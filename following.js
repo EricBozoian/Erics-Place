@@ -1,4 +1,16 @@
-const publishers = {NHPR:'nhpr.org', 'AP News':'apnews.com'};
+const bookmarks = {
+  'ProPublica':'propublica.org', 'BBC':'bbc.com', 'Mother Jones':'motherjones.com',
+  'The Intercept':'theintercept.com', 'Wired':'wired.com', 'Outside Online':'outsideonline.com',
+  'GearJunkie':'gearjunkie.com', '404 Media':'404media.co'
+};
+const publishers = {NHPR:'nhpr.org', 'AP News':'apnews.com', ...bookmarks};
+const selector = document.querySelector('#publisher');
+for (const [name,domain] of Object.entries(bookmarks)) {
+  selector.add(new Option(name,name));
+  const link = [...document.querySelectorAll('aside a')].find(a => a.hostname.replace(/^www\./,'') === domain);
+  if (link) link.prepend('★ ');
+}
+selector.onchange = render;
 const notice = document.querySelector('#notice');
 const refresh = document.querySelector('#refresh');
 const filters = document.querySelectorAll('.filters button');
@@ -18,7 +30,9 @@ function valid(item, domain) {
 function render() {
   stories.replaceChildren();
   const entries = Object.entries(results).flatMap(([source,items]) =>
-    filter === 'All stories' || source === filter ? items.map(item => ({...item,source})) : []);
+    filter === 'All stories' || source === filter ||
+    (filter === 'My Bookmarks' && source in bookmarks && (!selector.value || selector.value === source)) ? items.map(item => ({...item,source})) : []);
+  if (!entries.length) stories.textContent = refresh.disabled ? 'Looking for stories…' : 'No headlines available for this filter. Try Refresh or open the bookmark.';
   for (const item of entries.sort((a,b) => b.date-a.date)) {
     const row = document.createElement('article');
     const meta = document.createElement('div');
@@ -36,6 +50,8 @@ function render() {
 }
 filters.forEach(button => button.onclick = () => {
   filter = button.textContent;
+  selector.hidden = filter !== 'My Bookmarks';
+  selector.value = '';
   filters.forEach(b => b.setAttribute('aria-pressed',b === button));
   render();
 });
@@ -74,17 +90,22 @@ async function update() {
   refresh.disabled = true;
   notice.textContent = 'Checking for headlines…';
   const errors = [];
-  await Promise.all(Object.entries(publishers).map(async ([source,domain]) => {
+  const queue = Object.entries(publishers);
+  async function load([source,domain]) {
     try {
-      results[source] = await readFeed(domain);
+      results[source] = (await readFeed(domain)).slice(0, source in bookmarks ? 4 : 10);
       render();
       try { localStorage.setItem(key(source), JSON.stringify(results[source])); } catch {}
     } catch {
-      errors.push(source + (results[source]?.length ? ' showing saved headlines.' : ' unavailable. See publisher links below.'));
+      errors.push(source + (results[source]?.length ? ' showing saved headlines.' : ' unavailable. See source links.'));
     }
+  }
+  await Promise.all(Array.from({length:4}, async () => {
+    while (queue.length) await load(queue.shift());
   }));
   notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · Refreshes every 15 minutes. ' + errors.join(' ');
   refresh.disabled = false;
+  render();
 }
 for (const [source,domain] of Object.entries(publishers)) {
   try { results[source] = JSON.parse(localStorage.getItem(key(source)) || '[]').filter(item => valid(item,domain)); } catch {}

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Following | Eric’s Place</title>
-  <link rel="stylesheet" href="place.css">
-  <script defer src="following.js"></script>
+  <link rel="stylesheet" href="place.css?v=2">
+  <script defer src="following.js?v=2"></script>
 </head>
 <body class="following">
 <header>
@@ -17,7 +17,7 @@
     <a href="index.html#events">Events</a>
     <a href="index.html#rockhounding">Rock Hounding</a>
     <a href="index.html#Hiking">Hiking</a>
-    <a href="index.html#Discussion / Forum">Discussion / Forum</a>
+    <a href="discussion.html">Discussion / Forum</a>
     <a href="index.html#contact">Contact</a>
   </nav>
 </header>
@@ -29,6 +29,10 @@
       <button aria-pressed="true">All stories</button>
       <button aria-pressed="false">NHPR</button>
       <button aria-pressed="false">AP News</button>
+      <button aria-pressed="false">My Bookmarks</button>
+      <select id="publisher" aria-label="Filter bookmarked sources" hidden>
+        <option value="">All bookmarked feeds</option>
+      </select>
     </div>
     <p id="notice" role="status">Checking for headlines…</p>
     <div id="stories"></div>
@@ -36,6 +40,7 @@
   </section>
   <aside>
     <h2>My Bookmarks</h2>
+    <p class="key">★ Included in the news feed</p>
     <a href="https://zapier.com/blog/all-articles/" target="_blank" rel="noopener">Zapier Blog</a>
     <a href="https://gearjunkie.com/podcast" target="_blank" rel="noopener">GearJunkie Podcast</a>
     <a href="https://appadvice.com/appnn" target="_blank" rel="noopener">AppAdvice</a>
