@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Events | Eric’s Place</title><link rel="stylesheet" href="place.css?v=2"><link rel="stylesheet" href="events.css?v=1"><script defer src="events.js?v=1"></script></head>
+<body class="events-page">
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">★</span> Eric’s Place</a>
+  <nav>
+    <a href="index.html">Profile</a>
+    <a href="following.html">Following</a>
+    <a href="index.html#calendar">Calendar</a>
+    <a aria-current="page" href="events.html">Events</a>
+    <a href="index.html#rockhounding">Rock Hounding</a>
+    <a href="index.html#Hiking">Hiking</a>
+    <a href="discussion.html">Discussion / Forum</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="event-browser">
+<section class="event-intro"><h1>Events &amp; Things to Do</h1><div class="intro-content"><div><strong>New England Fun Finder</strong><p>Discover events, restaurants and experiences near Milford, NH.</p></div><span id="updated" role="status">Loading listings…</span></div>
+<div class="event-search"><label for="search">Search listings</label><input id="search" type="search" placeholder="Search events, restaurants or towns…"></div>
+<div class="event-shortcuts" aria-label="Quick filters"><button data-quick="all" aria-pressed="true">All listings</button><button data-quick="now" aria-pressed="false">Happening now</button><button data-quick="weekend" aria-pressed="false">This weekend</button><button data-quick="near" aria-pressed="false">Within 15 miles</button><button data-quick="free" aria-pressed="false">Free</button><button data-quick="food" aria-pressed="false">Restaurants</button><button data-quick="saved" aria-pressed="false">♥ Saved</button></div></section>
+<aside class="event-sidebar"><section class="event-panel"><h2>Browse &amp; filter</h2><div class="event-filter-body">
+<div class="field category-field"><label for="category">Category</label><select id="category"><option value="">All categories</option></select><div id="category-buttons" class="category-buttons"></div></div>
+<div class="field"><label for="when">When</label><select id="when"><option value="all">Any time</option><option value="now">Happening now</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="month">Next 30 days</option><option value="ongoing">Ongoing places</option></select></div>
+<div class="field"><label for="distance">Distance from Milford</label><select id="distance"><option value="">Any distance</option><option value="15">Within 15 miles</option><option value="30">Within 30 miles</option><option value="60">Within 60 miles</option><option value="120">Within 120 miles</option></select></div>
+<div class="field"><label for="cost">Price per person</label><select id="cost"><option value="">Any price</option><option value="0">Free</option><option value="25">$25 or less</option><option value="50">$50 or less</option></select></div>
+<div class="field"><label for="collection">Show</label><select id="collection"><option value="active">Current listings</option><option value="saved">Saved favorites</option><option value="dismissed">Dismissed listings</option><option value="archive">Past events</option></select></div>
+<button id="clear-filters">Clear all filters</button></div></section><section class="event-panel saved-panel"><h2>My saved plans</h2><p id="saved-info">Saved favorites stay in this browser.</p></section></aside>
+<section class="event-results event-panel"><h2>Discover</h2><div class="event-results-bar"><strong id="result-count" aria-live="polite">Loading…</strong><label for="sort">Sort by <select id="sort"><option value="date">Soonest first</option><option value="distance">Closest first</option><option value="cost">Lowest price</option><option value="name">Name A–Z</option><option value="verified">Recently checked</option></select></label></div><div id="listing-results" aria-live="polite"><p>Loading verified listings…</p></div><div id="pagination" class="event-pagination" hidden><button id="show-more">Show more listings</button></div><footer>Dates and times are Eastern time. Distances are approximate town-center straight-line distances, not driving mileage. Confirm times, prices, ticket availability and closures with the organizer. Saved and dismissed items stay in your browser.</footer></section>
+</main></body></html>
