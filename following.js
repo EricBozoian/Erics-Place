@@ -134,7 +134,8 @@ const sources = [
     "u": "https://craftgossip.com/",
     "c": [
       "Crafting"
-    ]
+    ],
+    "f": "https://craftgossip.com/feed/"
   },
   {
     "n": "Make: Craft & Design",
@@ -152,7 +153,8 @@ const sources = [
     "u": "https://www.finewoodworking.com/section/workshop-tips",
     "c": [
       "Woodworking"
-    ]
+    ],
+    "f": "https://www.finewoodworking.com/feed"
   },
   {
     "n": "Popular Woodworking",
@@ -163,7 +165,8 @@ const sources = [
     ],
     "c": [
       "Woodworking"
-    ]
+    ],
+    "f": "https://www.popularwoodworking.com/feed/"
   },
   {
     "n": "Rock & Gem — Lapidary",
@@ -172,7 +175,8 @@ const sources = [
     "q": "(lapidary OR cabbing OR faceting OR polishing OR cutting OR tumbling)",
     "c": [
       "Lapidary"
-    ]
+    ],
+    "f": "https://www.rockngem.com/feed/"
   },
   {
     "n": "One Useful Thing",
@@ -192,7 +196,8 @@ const sources = [
     ],
     "c": [
       "AI"
-    ]
+    ],
+    "f": "https://www.therundown.ai/feed"
   },
   {
     "n": "OpenAI — News & Updates",
@@ -209,7 +214,8 @@ const sources = [
     "u": "https://the-decoder.com/",
     "c": [
       "AI"
-    ]
+    ],
+    "f": "https://the-decoder.com/feed/"
   },
   {
     "n": "PC Gamer",
@@ -246,7 +252,7 @@ function valid(item, source) {
     const url = new URL(item.link);
     return url.protocol === 'https:' &&
       (url.hostname === 'news.google.com' || [source.d,...(source.aliases || [])].some(d => url.hostname === d || url.hostname.endsWith('.'+d))) &&
-      typeof item.title === 'string' && item.title.trim() && Number.isFinite(item.date);
+      typeof item.title === 'string' && item.title.trim() && !/^(terms (and|&) conditions|privacy policy|cookie policy|subscribe|contact us)(\s|$)/i.test(item.title) && Number.isFinite(item.date);
   } catch { return false; }
 }
 function updateSelector() {
@@ -258,7 +264,19 @@ function render() {
   const entries = sources.filter(s => matches(s) && (!selector.value || selector.value === s.n))
     .flatMap(s => (results[s.n] || []).map(item => ({...item,source:s.n})));
   const seen = new Set();
-  if (!entries.length) stories.textContent = refresh.disabled ? 'Looking for stories…' : 'No headlines available for this filter. Try Refresh or open a bookmark.';
+  if (!entries.length) {
+    stories.textContent = refresh.disabled ? 'Looking for stories…' : 'No live headlines available. Open a publisher below or try Refresh.';
+    for (const source of sources.filter(s => matches(s) && (!selector.value || selector.value === s.n))) {
+      const row = document.createElement('article');
+      const link = document.createElement('a');
+      link.href = source.u;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = source.n + ' — browse latest articles';
+      row.append(link);
+      stories.append(row);
+    }
+  }
   for (const item of entries.sort((a,b) => b.date-a.date)) {
     if (seen.has(item.link)) continue;
     seen.add(item.link);
@@ -294,11 +312,17 @@ function readXml(raw) {
   }));
 }
 async function readFeed(source) {
-  const query = '(' + [source.d,...(source.aliases || [])].map(d => 'site:'+d).join(' OR ') + ')' + (source.q ? ' '+source.q : '');
+  const query = 'site:'+source.d + (source.q ? ' '+source.q : '');
   const google = 'https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-US&gl=US&ceid=US:en';
   const rss = 'https://api.rss2json.com/v1/api.json?rss_url=';
   const xmlReader = 'https://api.allorigins.win/raw?url=';
   const routes = source.f ? [[rss,source.f],[rss,google],[xmlReader,source.f],[xmlReader,google]] : [[rss,google],[xmlReader,google]];
+  for (const domain of [source.d,...(source.aliases || [])]) {
+    if (!source.q && domain === source.d) continue;
+    // Broader fallback for publisher sites whose topical search is temporarily empty.
+    const fallback = 'https://news.google.com/rss/search?q='+encodeURIComponent('site:'+domain)+'&hl=en-US&gl=US&ceid=US:en';
+    routes.push([rss,fallback],[xmlReader,fallback]);
+  }
   for (const [endpoint,feed] of routes) {
     try {
       const response = await fetch(endpoint+encodeURIComponent(feed), {cache:'no-store',signal:AbortSignal.timeout(9000)});
