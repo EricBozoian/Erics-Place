@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Following | Eric’s Place</title>
   <link rel="stylesheet" href="place.css?v=2">
-  <script defer src="following.js?v=3"></script>
+  <script defer src="following.js?v=4"></script>
+  <style>
+    .following .topic-filters{padding:10px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
+    .following .topic-filters button{min-height:33px}
+    .following .filters{padding-top:10px}
+    .following .bookmark-group{color:#194f89;background:#dfedff;font-size:13px;padding:6px 12px;margin:0;border-top:1px solid #bfd3ed}
+    .following .news aside a{overflow-wrap:anywhere}
+    .following .news section{min-width:0;overflow-wrap:anywhere}
+    .following #publisher{max-width:100%;min-width:0;padding:7px}
+    .following .bookmark-link{font-size:13px}
+    @media(max-width:760px){ .following .topic-filters button,.following .filters button,.following #publisher{min-height:40px} }
+  </style>
 </head>
 <body class="following">
 <header>
@@ -25,42 +36,74 @@
 <main class="news">
   <section>
     <h1>Following <button id="refresh">↻ Refresh</button></h1>
-    <div class="filters">
-      <button aria-pressed="true">All stories</button>
-      <button aria-pressed="false">NHPR</button>
-      <button aria-pressed="false">AP News</button>
-      <button aria-pressed="false">My Bookmarks</button>
-      <select id="publisher" aria-label="Filter bookmarked sources" hidden>
-        <option value="">All bookmarked feeds</option>
-      </select>
-    </div>
+    <div class="topic-filters" aria-label="Filter by topic">
+        <button data-topic="All stories" aria-pressed="true">All stories</button>
+        <button data-topic="News" aria-pressed="false">News</button>
+        <button data-topic="Gardening" aria-pressed="false">Gardening</button>
+        <button data-topic="Yard maintenance" aria-pressed="false">Yard maintenance</button>
+        <button data-topic="Home repair" aria-pressed="false">Home repair</button>
+        <button data-topic="Crafting" aria-pressed="false">Crafting</button>
+        <button data-topic="Woodworking" aria-pressed="false">Woodworking</button>
+        <button data-topic="Lapidary" aria-pressed="false">Lapidary</button>
+        <button data-topic="AI" aria-pressed="false">AI</button>
+        <button data-topic="Computer games" aria-pressed="false">Computer games</button>
+      </div>
+      <div class="filters" aria-label="Filter by publisher">
+        <label for="publisher">Source:</label>
+        <select id="publisher"><option value="">All sources</option></select>
+      </div>
     <p id="notice" role="status">Checking for headlines…</p>
     <div id="stories"></div>
-    <footer>Headlines via publisher feeds and Google News · <a href="https://www.nhpr.org/">New Hampshire Public Radio</a> · <a href="https://apnews.com/">Associated Press</a></footer>
+    <footer>Headlines via publisher feeds and Google News · Sources refresh every 15 minutes when this page is open · <a href="https://www.nhpr.org/">New Hampshire Public Radio</a> · <a href="https://apnews.com/">Associated Press</a></footer>
   </section>
   <aside>
     <h2>My Bookmarks</h2>
     <p class="key">★ Included in the news feed</p>
-    <a href="https://zapier.com/blog/all-articles/" target="_blank" rel="noopener">Zapier Blog</a>
-    <a href="https://gearjunkie.com/podcast" target="_blank" rel="noopener">GearJunkie Podcast</a>
-    <a href="https://appadvice.com/appnn" target="_blank" rel="noopener">AppAdvice</a>
-    <a href="https://www.rockhounding.org/blog/" target="_blank" rel="noopener">Rockhounding Blog</a>
-    <a href="https://blog.dzgns.com/?utm_source=chatgpt.com" target="_blank" rel="noopener">Eileen’s Machine Embroidery Blog</a>
-    <a href="https://www.bernina.com/en-US/Learn-Create-US/Embroidery-Tips-Tricks?utm_source=chatgpt.com" target="_blank" rel="noopener">BERNINA Embroidery Tips</a>
-    <a href="https://inkscapetutorials.wordpress.com/tutorial-list-2/" target="_blank" rel="noopener">Inkscape Tutorials</a>
-    <a href="https://www.outsideonline.com/featured" target="_blank" rel="noopener">Outside Online</a>
-    <a href="https://www.propublica.org/" target="_blank" rel="noopener">ProPublica</a>
-    <a href="https://www.bbc.com" target="_blank" rel="noopener">BBC</a>
-    <a href="https://www.motherjones.com/" target="_blank" rel="noopener">Mother Jones</a>
-    <a href="https://theintercept.com/" target="_blank" rel="noopener">The Intercept</a>
-    <a href="https://www.thenation.com/" target="_blank" rel="noopener">The Nation</a>
-    <a href="https://heathercoxrichardson.substack.com/" target="_blank" rel="noopener">Heather Cox Richardson</a>
-    <a href="https://www.nhpr.org/latest-from-nhpr" target="_blank" rel="noopener">NHPR</a>
-    <a href="https://prospect.org/" target="_blank" rel="noopener">The American Prospect</a>
-    <a href="https://www.americanprogress.org/" target="_blank" rel="noopener">Center for American Progress</a>
-    <a href="https://www.404media.co/" target="_blank" rel="noopener">404 Media</a>
-    <a href="https://www.wired.com/" target="_blank" rel="noopener">Wired</a>
-    <a href="https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/" target="_blank" rel="noopener">Current litigation / legal challenges against Trump Admin</a>
+    <h3 class="bookmark-group">News</h3>
+    <a class="bookmark-link" href="https://www.nhpr.org/latest-from-nhpr" target="_blank" rel="noopener noreferrer">★ NHPR</a>
+    <a class="bookmark-link" href="https://apnews.com/" target="_blank" rel="noopener noreferrer">★ AP News</a>
+    <a class="bookmark-link" href="https://www.propublica.org/" target="_blank" rel="noopener noreferrer">★ ProPublica</a>
+    <a class="bookmark-link" href="https://www.bbc.com" target="_blank" rel="noopener noreferrer">★ BBC</a>
+    <a class="bookmark-link" href="https://www.motherjones.com/" target="_blank" rel="noopener noreferrer">★ Mother Jones</a>
+    <a class="bookmark-link" href="https://theintercept.com/" target="_blank" rel="noopener noreferrer">★ The Intercept</a>
+    <a class="bookmark-link" href="https://www.wired.com/" target="_blank" rel="noopener noreferrer">★ Wired</a>
+    <a class="bookmark-link" href="https://www.404media.co/" target="_blank" rel="noopener noreferrer">★ 404 Media</a>
+    <a class="bookmark-link" href="https://www.outsideonline.com/featured" target="_blank" rel="noopener noreferrer">★ Outside Online</a>
+    <a class="bookmark-link" href="https://www.thenation.com/" target="_blank" rel="noopener noreferrer">The Nation</a>
+    <a class="bookmark-link" href="https://prospect.org/" target="_blank" rel="noopener noreferrer">The American Prospect</a>
+    <a class="bookmark-link" href="https://www.americanprogress.org/" target="_blank" rel="noopener noreferrer">Center for American Progress</a>
+    <a class="bookmark-link" href="https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/" target="_blank" rel="noopener noreferrer">Current litigation / legal challenges against Trump Admin</a>
+    <h3 class="bookmark-group">Gardening</h3>
+    <a class="bookmark-link" href="https://www.gardeningknowhow.com/" target="_blank" rel="noopener noreferrer">★ Gardening Know How</a>
+    <a class="bookmark-link" href="https://extension.unh.edu/agriculture-gardens/yard-garden" target="_blank" rel="noopener noreferrer">★ UNH Extension — Yard &amp; Garden</a>
+    <h3 class="bookmark-group">Yard maintenance</h3>
+    <a class="bookmark-link" href="https://extension.unh.edu/agriculture-gardens/yard-garden" target="_blank" rel="noopener noreferrer">★ UNH Extension — Yard &amp; Garden</a>
+    <a class="bookmark-link" href="https://lawnlove.com/blog/" target="_blank" rel="noopener noreferrer">★ Lawn Love — Lawn Care</a>
+    <a class="bookmark-link" href="https://www.familyhandyman.com/" target="_blank" rel="noopener noreferrer">★ Family Handyman</a>
+    <h3 class="bookmark-group">Home repair</h3>
+    <a class="bookmark-link" href="https://www.familyhandyman.com/" target="_blank" rel="noopener noreferrer">★ Family Handyman</a>
+    <a class="bookmark-link" href="https://www.thisoldhouse.com/" target="_blank" rel="noopener noreferrer">★ This Old House</a>
+    <h3 class="bookmark-group">Crafting</h3>
+    <a class="bookmark-link" href="https://craftgossip.com/" target="_blank" rel="noopener noreferrer">★ CraftGossip</a>
+    <a class="bookmark-link" href="https://makezine.com/category/craft/" target="_blank" rel="noopener noreferrer">★ Make: Craft &amp; Design</a>
+    <a class="bookmark-link" href="https://inkscapetutorials.wordpress.com/tutorial-list-2/" target="_blank" rel="noopener noreferrer">Inkscape Tutorials</a>
+    <h3 class="bookmark-group">Woodworking</h3>
+    <a class="bookmark-link" href="https://www.finewoodworking.com/section/workshop-tips" target="_blank" rel="noopener noreferrer">★ Fine Woodworking</a>
+    <a class="bookmark-link" href="https://www.popularwoodworking.com/editors-blog/" target="_blank" rel="noopener noreferrer">★ Popular Woodworking</a>
+    <h3 class="bookmark-group">Lapidary</h3>
+    <a class="bookmark-link" href="https://www.rockngem.com/category/lapidary/" target="_blank" rel="noopener noreferrer">★ Rock &amp; Gem — Lapidary</a>
+    <a class="bookmark-link" href="https://www.gemsociety.org/jewelry-lapidary/beginners-information-learning-to-facet/" target="_blank" rel="noopener noreferrer">International Gem Society — Learning to Facet</a>
+    <h3 class="bookmark-group">AI</h3>
+    <a class="bookmark-link" href="https://www.wired.com/" target="_blank" rel="noopener noreferrer">★ Wired</a>
+    <a class="bookmark-link" href="https://www.404media.co/" target="_blank" rel="noopener noreferrer">★ 404 Media</a>
+    <a class="bookmark-link" href="https://www.oneusefulthing.org/" target="_blank" rel="noopener noreferrer">★ One Useful Thing</a>
+    <a class="bookmark-link" href="https://www.therundown.ai/articles" target="_blank" rel="noopener noreferrer">★ The Rundown AI</a>
+    <a class="bookmark-link" href="https://openai.com/news/product-releases/" target="_blank" rel="noopener noreferrer">★ OpenAI — News &amp; Updates</a>
+    <a class="bookmark-link" href="https://the-decoder.com/" target="_blank" rel="noopener noreferrer">★ The Decoder</a>
+    <a class="bookmark-link" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">ChatGPT release notes</a>
+    <h3 class="bookmark-group">Computer games</h3>
+    <a class="bookmark-link" href="https://www.pcgamer.com/news/" target="_blank" rel="noopener noreferrer">★ PC Gamer</a>
+    <a class="bookmark-link" href="https://www.rockpapershotgun.com/" target="_blank" rel="noopener noreferrer">★ Rock Paper Shotgun</a>
   </aside>
 </main>
 </body>
