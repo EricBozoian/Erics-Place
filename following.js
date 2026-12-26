@@ -1,39 +1,267 @@
-const bookmarks = {
-  'ProPublica':'propublica.org', 'BBC':'bbc.com', 'Mother Jones':'motherjones.com',
-  'The Intercept':'theintercept.com', 'Wired':'wired.com', 'Outside Online':'outsideonline.com',
-  'GearJunkie':'gearjunkie.com', '404 Media':'404media.co'
-};
-const publishers = {NHPR:'nhpr.org', 'AP News':'apnews.com', ...bookmarks};
+const sources = [
+  {
+    "n": "NHPR",
+    "d": "nhpr.org",
+    "u": "https://www.nhpr.org/latest-from-nhpr",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "AP News",
+    "d": "apnews.com",
+    "u": "https://apnews.com/",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "ProPublica",
+    "d": "propublica.org",
+    "u": "https://www.propublica.org/",
+    "f": "https://www.propublica.org/feeds/propublica/main",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "BBC",
+    "d": "bbc.com",
+    "u": "https://www.bbc.com",
+    "f": "https://feeds.bbci.co.uk/news/rss.xml",
+    "aliases": [
+      "bbc.co.uk"
+    ],
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "Mother Jones",
+    "d": "motherjones.com",
+    "u": "https://www.motherjones.com/",
+    "f": "https://www.motherjones.com/feed/",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "The Intercept",
+    "d": "theintercept.com",
+    "u": "https://theintercept.com/",
+    "f": "https://theintercept.com/feed/?rss",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "Wired",
+    "d": "wired.com",
+    "u": "https://www.wired.com/",
+    "f": "https://www.wired.com/feed/rss",
+    "c": [
+      "News",
+      "AI"
+    ]
+  },
+  {
+    "n": "404 Media",
+    "d": "404media.co",
+    "u": "https://www.404media.co/",
+    "f": "https://www.404media.co/rss/",
+    "c": [
+      "News",
+      "AI"
+    ]
+  },
+  {
+    "n": "Outside Online",
+    "d": "outsideonline.com",
+    "u": "https://www.outsideonline.com/featured",
+    "f": "https://www.outsideonline.com/feed/",
+    "c": [
+      "News"
+    ]
+  },
+  {
+    "n": "Gardening Know How",
+    "d": "gardeningknowhow.com",
+    "u": "https://www.gardeningknowhow.com/",
+    "c": [
+      "Gardening"
+    ]
+  },
+  {
+    "n": "UNH Extension — Yard & Garden",
+    "d": "extension.unh.edu",
+    "u": "https://extension.unh.edu/agriculture-gardens/yard-garden",
+    "q": "(garden OR lawn OR landscape OR plants)",
+    "c": [
+      "Gardening",
+      "Yard maintenance"
+    ]
+  },
+  {
+    "n": "Lawn Love — Lawn Care",
+    "d": "lawnlove.com",
+    "u": "https://lawnlove.com/blog/",
+    "q": "(lawn OR yard OR landscape)",
+    "c": [
+      "Yard maintenance"
+    ]
+  },
+  {
+    "n": "Family Handyman",
+    "d": "familyhandyman.com",
+    "u": "https://www.familyhandyman.com/",
+    "f": "https://www.familyhandyman.com/feed/",
+    "c": [
+      "Home repair",
+      "Yard maintenance"
+    ]
+  },
+  {
+    "n": "This Old House",
+    "d": "thisoldhouse.com",
+    "u": "https://www.thisoldhouse.com/",
+    "c": [
+      "Home repair"
+    ]
+  },
+  {
+    "n": "CraftGossip",
+    "d": "craftgossip.com",
+    "u": "https://craftgossip.com/",
+    "c": [
+      "Crafting"
+    ]
+  },
+  {
+    "n": "Make: Craft & Design",
+    "d": "makezine.com",
+    "u": "https://makezine.com/category/craft/",
+    "f": "https://makezine.com/category/craft/feed/",
+    "q": "(craft OR DIY OR design OR projects)",
+    "c": [
+      "Crafting"
+    ]
+  },
+  {
+    "n": "Fine Woodworking",
+    "d": "finewoodworking.com",
+    "u": "https://www.finewoodworking.com/section/workshop-tips",
+    "c": [
+      "Woodworking"
+    ]
+  },
+  {
+    "n": "Popular Woodworking",
+    "d": "popularwoodworking.com",
+    "u": "https://www.popularwoodworking.com/editors-blog/",
+    "aliases": [
+      "popularwoodworking.live"
+    ],
+    "c": [
+      "Woodworking"
+    ]
+  },
+  {
+    "n": "Rock & Gem — Lapidary",
+    "d": "rockngem.com",
+    "u": "https://www.rockngem.com/category/lapidary/",
+    "q": "(lapidary OR cabbing OR faceting OR polishing OR cutting OR tumbling)",
+    "c": [
+      "Lapidary"
+    ]
+  },
+  {
+    "n": "One Useful Thing",
+    "d": "oneusefulthing.org",
+    "u": "https://www.oneusefulthing.org/",
+    "f": "https://www.oneusefulthing.org/feed",
+    "c": [
+      "AI"
+    ]
+  },
+  {
+    "n": "The Rundown AI",
+    "d": "therundown.ai",
+    "u": "https://www.therundown.ai/articles",
+    "aliases": [
+      "therundownai.beehiiv.com"
+    ],
+    "c": [
+      "AI"
+    ]
+  },
+  {
+    "n": "OpenAI — News & Updates",
+    "d": "openai.com",
+    "u": "https://openai.com/news/product-releases/",
+    "f": "https://openai.com/news/rss.xml",
+    "c": [
+      "AI"
+    ]
+  },
+  {
+    "n": "The Decoder",
+    "d": "the-decoder.com",
+    "u": "https://the-decoder.com/",
+    "c": [
+      "AI"
+    ]
+  },
+  {
+    "n": "PC Gamer",
+    "d": "pcgamer.com",
+    "u": "https://www.pcgamer.com/news/",
+    "f": "https://www.pcgamer.com/rss/",
+    "c": [
+      "Computer games"
+    ]
+  },
+  {
+    "n": "Rock Paper Shotgun",
+    "d": "rockpapershotgun.com",
+    "u": "https://www.rockpapershotgun.com/",
+    "f": "https://www.rockpapershotgun.com/feed/",
+    "c": [
+      "Computer games"
+    ]
+  }
+];
+
 const selector = document.querySelector('#publisher');
-for (const [name,domain] of Object.entries(bookmarks)) {
-  selector.add(new Option(name,name));
-  const link = [...document.querySelectorAll('aside a')].find(a => a.hostname.replace(/^www\./,'') === domain);
-  if (link) link.prepend('★ ');
-}
-selector.onchange = render;
 const notice = document.querySelector('#notice');
 const refresh = document.querySelector('#refresh');
-const filters = document.querySelectorAll('.filters button');
+const filters = [...document.querySelectorAll('[data-topic]')];
 const stories = document.querySelector('#stories');
-let filter = 'All stories';
-const results = {};
-const key = source => 'erics-place-v1:' + source;
+let topic = 'All stories';
+const results = Object.create(null);
+const key = source => 'erics-place-v1:' + source.n;
+const matches = source => topic === 'All stories' || source.c.includes(topic);
 
-function valid(item, domain) {
+function valid(item, source) {
   try {
     const url = new URL(item.link);
-    return url.protocol === 'https:' && (['news.google.com',domain,'www.'+domain].includes(url.hostname) || (domain === 'bbc.com' && url.hostname === 'www.bbc.co.uk'))
-      && typeof item.title === 'string' && item.title.trim() && Number.isFinite(item.date);
+    return url.protocol === 'https:' &&
+      (url.hostname === 'news.google.com' || [source.d,...(source.aliases || [])].some(d => url.hostname === d || url.hostname.endsWith('.'+d))) &&
+      typeof item.title === 'string' && item.title.trim() && Number.isFinite(item.date);
   } catch { return false; }
 }
-
+function updateSelector() {
+  selector.replaceChildren(new Option('All sources',''));
+  for (const source of sources.filter(matches)) selector.add(new Option(source.n,source.n));
+}
 function render() {
   stories.replaceChildren();
-  const entries = Object.entries(results).flatMap(([source,items]) =>
-    filter === 'All stories' || source === filter ||
-    (filter === 'My Bookmarks' && source in bookmarks && (!selector.value || selector.value === source)) ? items.map(item => ({...item,source})) : []);
-  if (!entries.length) stories.textContent = refresh.disabled ? 'Looking for stories…' : 'No headlines available for this filter. Try Refresh or open the bookmark.';
+  const entries = sources.filter(s => matches(s) && (!selector.value || selector.value === s.n))
+    .flatMap(s => (results[s.n] || []).map(item => ({...item,source:s.n})));
+  const seen = new Set();
+  if (!entries.length) stories.textContent = refresh.disabled ? 'Looking for stories…' : 'No headlines available for this filter. Try Refresh or open a bookmark.';
   for (const item of entries.sort((a,b) => b.date-a.date)) {
+    if (seen.has(item.link)) continue;
+    seen.add(item.link);
     const row = document.createElement('article');
     const meta = document.createElement('div');
     const label = document.createElement('b');
@@ -48,52 +276,42 @@ function render() {
     stories.append(row);
   }
 }
+selector.onchange = render;
 filters.forEach(button => button.onclick = () => {
-  filter = button.textContent;
-  selector.hidden = filter !== 'My Bookmarks';
-  selector.value = '';
+  topic = button.dataset.topic;
   filters.forEach(b => b.setAttribute('aria-pressed',b === button));
+  updateSelector();
   render();
 });
 
-const directFeeds = {
-  'bbc.com':'https://feeds.bbci.co.uk/news/rss.xml',
-  'propublica.org':'https://www.propublica.org/feeds/propublica/main',
-  'motherjones.com':'https://www.motherjones.com/feed/',
-  'theintercept.com':'https://theintercept.com/feed/?rss',
-  'wired.com':'https://www.wired.com/feed/rss',
-  'outsideonline.com':'https://www.outsideonline.com/feed/',
-  'gearjunkie.com':'https://gearjunkie.com/feed',
-  '404media.co':'https://www.404media.co/rss/'
-};
-async function readFeed(domain) {
-  const feed = 'https://news.google.com/rss/search?q=site%3A'+domain+'&hl=en-US&gl=US&ceid=US:en';
+function readXml(raw) {
+  const xml = new DOMParser().parseFromString(raw,'application/xml');
+  return [...xml.querySelectorAll('item, entry')].map(node => ({
+    title:node.querySelector('title')?.textContent,
+    link:node.querySelector('link[rel="alternate"]')?.getAttribute('href') ||
+      node.querySelector('link')?.getAttribute('href') || node.querySelector('link')?.textContent,
+    pubDate:node.querySelector('pubDate, published, updated')?.textContent
+  }));
+}
+async function readFeed(source) {
+  const query = '(' + [source.d,...(source.aliases || [])].map(d => 'site:'+d).join(' OR ') + ')' + (source.q ? ' '+source.q : '');
+  const google = 'https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-US&gl=US&ceid=US:en';
   const rss = 'https://api.rss2json.com/v1/api.json?rss_url=';
   const xmlReader = 'https://api.allorigins.win/raw?url=';
-  const direct = directFeeds[domain];
-  const routes = direct ? [[rss,direct],[rss,feed],[xmlReader,direct]] : [[rss,feed],[xmlReader,feed]];
-  for (const [endpoint,source] of routes) {
+  const routes = source.f ? [[rss,source.f],[rss,google],[xmlReader,source.f],[xmlReader,google]] : [[rss,google],[xmlReader,google]];
+  for (const [endpoint,feed] of routes) {
     try {
-      const response = await fetch(endpoint+encodeURIComponent(source), {cache:'no-store',signal:AbortSignal.timeout(14000)});
+      const response = await fetch(endpoint+encodeURIComponent(feed), {cache:'no-store',signal:AbortSignal.timeout(9000)});
       if (!response.ok) continue;
-      let items;
-      if (endpoint.includes('rss2json')) {
-        items = (await response.json()).items;
-      } else {
-        const xml = new DOMParser().parseFromString(await response.text(),'application/xml');
-        items = [...xml.querySelectorAll('item')].map(node => ({
-          link:node.querySelector('link')?.textContent,
-          title:node.querySelector('title')?.textContent,
-          pubDate:node.querySelector('pubDate')?.textContent
-        }));
-      }
+      const items = endpoint === rss ? (await response.json()).items : readXml(await response.text());
+      if (!Array.isArray(items)) continue;
       const seen = new Set();
       const rows = items.map(({title,link,pubDate}) => ({
         title:title?.replace(/ - (AP News|The Associated Press|New Hampshire Public Radio|NHPR)$/i,''),
         link, date: Date.parse(pubDate?.replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)$/, '$1T$2Z'))
-      })).filter(item => valid(item,domain) && !seen.has(item.title) && seen.add(item.title));
-      if (rows.length) return rows.sort((a,b) => b.date-a.date).slice(0,10);
-    } catch { /* Try the other feed reader. */ }
+      })).filter(item => valid(item,source) && !seen.has(item.title) && seen.add(item.title));
+      if (rows.length) return rows.sort((a,b) => b.date-a.date).slice(0,source.n === 'NHPR' || source.n === 'AP News' ? 10 : 6);
+    } catch { /* Try another feed reader. */ }
   }
   throw Error('Feed unavailable');
 }
@@ -101,28 +319,34 @@ async function readFeed(domain) {
 async function update() {
   if (refresh.disabled) return;
   refresh.disabled = true;
-  notice.textContent = 'Checking for headlines…';
   const errors = [];
-  const queue = Object.entries(publishers);
-  async function load([source,domain]) {
+  let done = 0;
+  const queue = [...sources];
+  const progress = () => notice.textContent = 'Checking headlines ('+done+' of '+sources.length+' sources)…';
+  progress();
+  async function load(source) {
     try {
-      results[source] = (await readFeed(domain)).slice(0, source in bookmarks ? 4 : 10);
-      render();
-      try { localStorage.setItem(key(source), JSON.stringify(results[source])); } catch {}
-    } catch {
-      errors.push(source);
-    }
+      results[source.n] = await readFeed(source);
+      try { localStorage.setItem(key(source), JSON.stringify(results[source.n])); } catch {}
+    } catch { errors.push(source.n); }
+    done++;
+    progress();
+    render();
   }
-  await Promise.all(Array.from({length:4}, async () => {
-    while (queue.length) await load(queue.shift());
+  await Promise.all(Array.from({length:5}, async () => {
+    while (queue.length) {
+      const i = queue.findIndex(matches);
+      await load(queue.splice(i < 0 ? 0 : i,1)[0]);
+    }
   }));
-  notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · Refreshes every 15 minutes. ' + (errors.length ? 'Could not update ' + errors.join(', ') + '. Saved stories shown where available.' : '');
+  notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · ' + (sources.length-errors.length) + '/' + sources.length + ' sources updated. ' + (errors.length ? 'Saved stories shown where available. Unavailable: ' + errors.join(', ') + '.' : '');
   refresh.disabled = false;
   render();
 }
-for (const [source,domain] of Object.entries(publishers)) {
-  try { results[source] = JSON.parse(localStorage.getItem(key(source)) || '[]').filter(item => valid(item,domain)); } catch {}
+for (const source of sources) {
+  try { results[source.n] = JSON.parse(localStorage.getItem(key(source)) || '[]').filter(item => valid(item,source)); } catch {}
 }
+updateSelector();
 render();
 refresh.onclick = update;
 update();
