@@ -89,17 +89,45 @@ const sources = [
     "u": "https://www.gardeningknowhow.com/",
     "c": [
       "Gardening"
-    ]
+    ],
+    "f": "https://www.gardeningknowhow.com/feeds.xml",
+    "maxAgeDays": 365
   },
   {
     "n": "UNH Extension — Yard & Garden",
     "d": "extension.unh.edu",
     "u": "https://extension.unh.edu/agriculture-gardens/yard-garden",
-    "q": "(garden OR lawn OR landscape OR plants)",
+    "q": "(gardening OR garden OR lawn OR plants OR hydroponics)",
     "c": [
       "Gardening",
       "Yard maintenance"
-    ]
+    ],
+    "f": "https://extension.unh.edu/blog/feed/Yard-%26-Garden/rss.xml",
+    "extraFeeds": [
+      "https://extension.unh.edu/blog/feed/Vegetable-Gardening/rss.xml",
+      "https://extension.unh.edu/blog/feed/Granite-State-Gardening/rss.xml"
+    ],
+    "maxAgeDays": 365
+  },
+  {
+    "n": "Savvy Gardening",
+    "d": "savvygardening.com",
+    "u": "https://savvygardening.com/",
+    "f": "https://savvygardening.com/feed/",
+    "c": [
+      "Gardening"
+    ],
+    "maxAgeDays": 365
+  },
+  {
+    "n": "Garden Betty",
+    "d": "gardenbetty.com",
+    "u": "https://gardenbetty.com/",
+    "f": "https://gardenbetty.com/feed/",
+    "c": [
+      "Gardening"
+    ],
+    "maxAgeDays": 365
   },
   {
     "n": "Lawn Love — Lawn Care",
@@ -244,15 +272,18 @@ const filters = [...document.querySelectorAll('[data-topic]')];
 const stories = document.querySelector('#stories');
 let topic = 'All stories';
 const results = Object.create(null);
+const state = Object.create(null);
+let checkedTime = null;
 const key = source => 'erics-place-v1:' + source.n;
 const matches = source => topic === 'All stories' || source.c.includes(topic);
+const visibleSources = () => sources.filter(s => matches(s) && (!selector.value || selector.value === s.n));
 
 function valid(item, source) {
   try {
     const url = new URL(item.link);
     return url.protocol === 'https:' &&
       (url.hostname === 'news.google.com' || [source.d,...(source.aliases || [])].some(d => url.hostname === d || url.hostname.endsWith('.'+d))) &&
-      typeof item.title === 'string' && item.title.trim() && !/^(terms (and|&) conditions|privacy policy|cookie policy|subscribe|contact us)(\s|$)/i.test(item.title) && Number.isFinite(item.date);
+      typeof item.title === 'string' && item.title.trim() && !/^(terms (and|&) conditions|privacy policy|cookie policy|subscribe|contact us)(\s|$)/i.test(item.title) && Number.isFinite(item.date) && (!source.maxAgeDays || item.date >= Date.now()-source.maxAgeDays*86400000);
   } catch { return false; }
 }
 function updateSelector() {
@@ -260,8 +291,14 @@ function updateSelector() {
   for (const source of sources.filter(matches)) selector.add(new Option(source.n,source.n));
 }
 function render() {
+  const visible = visibleSources();
+  const done = visible.filter(s => state[s.n] === 'ok' || state[s.n] === 'error');
+  const errors = visible.filter(s => state[s.n] === 'error');
+  const good = done.length-errors.length;
+  if (refresh.disabled && done.length < visible.length) notice.textContent = 'Checking '+(topic === 'All stories' ? 'headlines' : topic.toLowerCase()+' headlines')+' ('+done.length+' of '+visible.length+' sources)…';
+  else if (done.length) notice.textContent = (checkedTime ? 'Checked at '+checkedTime+' · ' : '')+good+' of '+visible.length+' sources updated.' + (errors.length ? ' Temporarily unavailable: '+errors.map(s => s.n).join(', ')+'. Saved articles shown where available.' : '');
   stories.replaceChildren();
-  const entries = sources.filter(s => matches(s) && (!selector.value || selector.value === s.n))
+  const entries = visible
     .flatMap(s => (results[s.n] || []).map(item => ({...item,source:s.n})));
   const seen = new Set();
   if (!entries.length) {
@@ -283,7 +320,7 @@ function render() {
     const row = document.createElement('article');
     const meta = document.createElement('div');
     const label = document.createElement('b');
-    label.textContent = item.source;
+    label.textContent = item.source + (state[item.source] === 'error' ? ' (saved)' : '');
     meta.append(label, '  ·  ' + new Date(item.date).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}));
     const link = document.createElement('a');
     link.href = item.link;
@@ -316,7 +353,7 @@ async function readFeed(source) {
   const google = 'https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-US&gl=US&ceid=US:en';
   const rss = 'https://api.rss2json.com/v1/api.json?rss_url=';
   const xmlReader = 'https://api.allorigins.win/raw?url=';
-  const routes = source.f ? [[rss,source.f],[rss,google],[xmlReader,source.f],[xmlReader,google]] : [[rss,google],[xmlReader,google]];
+  const routes = source.f ? [[rss,source.f],[xmlReader,source.f],...(source.extraFeeds || []).flatMap(f => [[rss,f],[xmlReader,f]]),[rss,google],[xmlReader,google]] : [[rss,google],[xmlReader,google]];
   for (const domain of [source.d,...(source.aliases || [])]) {
     if (!source.q && domain === source.d) continue;
     // Broader fallback for publisher sites whose topical search is temporarily empty.
@@ -343,18 +380,18 @@ async function readFeed(source) {
 async function update() {
   if (refresh.disabled) return;
   refresh.disabled = true;
-  const errors = [];
-  let done = 0;
+  checkedTime = null;
+  for (const source of sources) state[source.n] = 'pending';
   const queue = [...sources];
-  const progress = () => notice.textContent = 'Checking headlines ('+done+' of '+sources.length+' sources)…';
-  progress();
+  // Start the selected topic first, and prioritize gardening sources on the initial load.
+  queue.sort((a,b) => Number(b.c.includes('Gardening'))-Number(a.c.includes('Gardening')));
+  render();
   async function load(source) {
     try {
       results[source.n] = await readFeed(source);
       try { localStorage.setItem(key(source), JSON.stringify(results[source.n])); } catch {}
-    } catch { errors.push(source.n); }
-    done++;
-    progress();
+      state[source.n] = 'ok';
+    } catch { state[source.n] = 'error'; }
     render();
   }
   await Promise.all(Array.from({length:5}, async () => {
@@ -363,7 +400,7 @@ async function update() {
       await load(queue.splice(i < 0 ? 0 : i,1)[0]);
     }
   }));
-  notice.textContent = 'Checked at ' + new Date().toLocaleTimeString() + ' · ' + (sources.length-errors.length) + '/' + sources.length + ' sources updated. ' + (errors.length ? 'Saved stories shown where available. Unavailable: ' + errors.join(', ') + '.' : '');
+  checkedTime = new Date().toLocaleTimeString();
   refresh.disabled = false;
   render();
 }
