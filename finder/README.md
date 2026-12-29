@@ -1,0 +1,9 @@
+# New England Fun Finder
+
+The workflow runs at 04:00 America/New_York daily, manually under Actions → New England Fun Finder → Run workflow, and on changes to the collector or its workflow on main. GitHub may queue runs. If GitHub disables an inactive schedule, re-enable it under Actions. The page flags overdue checks after 36 hours.
+
+The source file uses town, approximate miles from Milford NH, category code (see update.py), and HTTPS calendar path. Entries are candidates. Inspect the coverage report before counting a source as working. Prefer organizer calendars. Do not bypass publisher restrictions. Schema.org Event and The Events Calendar data are read where supported. If necessary the collector checks up to five same-host detail links. Dynamic, unstructured, blocked, or changed pages can require new adapters. Coverage is partial. A readable calendar may contain no qualifying upcoming events. Calendar availability does not verify individual editorial records.
+
+The collector keeps 180 days of upcoming events in scope, retains historical entries, and preserves IDs. Explicit cancellations are flagged. Omitted events remain until expiration. A changed showtime can be a separate performance and should be reviewed. Existing restaurants are kept as ongoing editorial records. A failed check never clears the database. When all checks fail only the report changes and the job signals failure. Data is committed on main using the built-in token. The website reads GitHub raw data first, then the Pages copy as a backup. Browser favorites and dismissals never leave the device.
+
+Run offline checks from the repository root with `python3 -m unittest discover -s finder` using Python 3.11+. Run `python3 finder/update.py` only when intending to fetch calendars and replace the local events-data.json. Review the diff. No credentials are required for collection. To disable scheduled changes use Disable workflow in GitHub Actions.

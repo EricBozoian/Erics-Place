@@ -49,9 +49,14 @@ class Schema(HTMLParser):
     def __init__(self):
         super().__init__()
         self.data = []
+        self.links = []
         self.reading = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            link = dict(attrs).get('href')
+            if link and re.search(r'/(?:events?|event-details|shows?|performances?|concerts?|tickets-events|programs|view-by-date)/[^?#/]',link,re.I):
+                self.links.append(link)
         if tag == 'script':
             self.reading = 'ld+json' in (dict(attrs).get('type') or '').lower()
 
@@ -86,6 +91,9 @@ def tribe(item):
         location=dict(name=venue.get('venue'),address=dict(streetAddress=venue.get('address'),
             addressLocality=venue.get('city'), addressRegion=venue.get('stateprovince') or venue.get('state'))),
         eventStatus=item.get('event_status'),isAccessibleForFree=clean(item.get('cost')).lower()=='free')
+
+TOWNS={town[:-3]+', '+town[-2:]:int(mi) for town,mi,_,_ in sources()}
+TOWNS.update({'Mason, NH':9,'Greenfield, NH':13,'Rindge, NH':22,'Swanzey, NH':33,'Auburn, NH':20,'Exeter, NH':40,'Newmarket, NH':41})
 
 def normalize(item, source, today):
     town, miles, code, page = source
@@ -147,6 +155,10 @@ def normalize(item, source, today):
             break
     free = item.get('isAccessibleForFree') is True
     town = city+', '+state
+    if town=='Kittery, NH':
+        town='Kittery, ME'
+    if miles is None:
+        miles=TOWNS.get(town)
     key = '|'.join((norm(title),norm(town),start,clock or '',norm(v)))
     return dict(id='auto-'+hashlib.sha256(key.encode()).hexdigest()[:20],
         title=title,category=CATEGORIES[code],town=town,venue=v or city,
@@ -201,12 +213,33 @@ def collect(source, today):
         parser.feed(page_text)
         items=parser.data
         if not items and re.search('tribe-events|the-events-calendar|tribe/events',page_text,re.I):
-            feed=read(root+'/wp-json/tribe/events/v1/events?per_page=40&start_date='+today)
-            for entry in json.loads(feed)['events']:
+            try:
+                feed=read(root+'/wp-json/tribe/events/v1/events?per_page=40&start_date='+today)
+                for entry in json.loads(feed)['events']:
+                    try:
+                        items.append(tribe(entry))
+                    except (TypeError,ValueError,KeyError,AttributeError):
+                        stats['rejected']+=1
+            except (ValueError,KeyError,TypeError):
+                pass
+            except HTTPError as e:
+                if e.code not in (404,410):
+                    raise
+        # Some calendars publish schema.org only on linked detail pages.
+        if not items:
+            links = dict.fromkeys(urljoin(url,h).split('#')[0] for h in parser.links)
+            pending=[h for h in links if h.startswith(root+'/') and h!=url and
+                     not re.search(r'/(category|tag|page|list|month|calendar)/|[?]',h)]
+            for address in pending[:5]:
                 try:
-                    items.append(tribe(entry))
-                except (TypeError,ValueError,KeyError,AttributeError):
-                    stats['rejected']+=1
+                    sub=Schema()
+                    sub.feed(read(address))
+                    items.extend(sub.data)
+                except HTTPError as e:
+                    if e.code in (403,429):
+                        break
+                except (OSError,ValueError):
+                    continue
         valid=0
         for item in items[:200]:
             try:
@@ -242,12 +275,24 @@ def merge(db, batches, now):
         if day and day<today and old['status']=='active':
             old['status']='archived'
             report['archived']+=1
-        by_day.setdefault(old.get('startDate'),[]).append(old)
+        if old.get('origin') and old['town']=='Kittery, NH':
+            old['town']='Kittery, ME'
+            old['address']=old['address'].replace('Kittery, NH','Kittery, ME')
+        if old.get('origin') and old.get('distanceMiles') is None:
+            old['distanceMiles']=TOWNS.get(old['town'])
+        existing=by_day.setdefault(old.get('startDate'),[])
+        if old.get('origin') and not old.get('startTime') and any(
+                o.get('startTime') and o['sourceUrl']==old['sourceUrl'] and norm(o['title'])==norm(old['title']) for o in existing):
+            old['status']='duplicate'
+            continue
+        existing.append(old)
     for _,batch in batches:
         for r in batch:
             bucket=by_day.setdefault(r['startDate'],[])
             def matches(o):
                 if o['id']==r['id']:
+                    return True
+                if not r.get('startTime') and r['sourceUrl']==o['sourceUrl'] and norm(o['title'])==norm(r['title']):
                     return True
                 if o.get('startTime')!=r.get('startTime') or norm(o['town'])!=norm(r['town']):
                     return False
@@ -265,7 +310,7 @@ def merge(db, batches, now):
             if domain(old['sourceUrl'])!=domain(r['sourceUrl']):
                 continue
             before=old.copy()
-            if old.get('origin'):
+            if old.get('origin') and (r.get('startTime') or not old.get('startTime')):
                 old.update({k:v for k,v in r.items() if k not in ('id','status')})
             old['verifiedOn']=today
             if r['status']=='cancelled' and old['status']=='active':

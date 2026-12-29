@@ -30,6 +30,8 @@ class Test(unittest.TestCase):
     def test_merge(self):
         self.scan(self.row(),self.row(),self.row(startDate='2027-01-07T17:00:00Z'))
         self.assertEqual(len(self.db['records']),3)
+        self.scan(self.row(startDate='2027-01-07'))
+        self.assertEqual(len(self.db['records']),3)
         key=self.db['records'][1]['id']
         self.scan(self.row(name='Updated class'))
         self.assertEqual(self.db['records'][1]['id'],key)
