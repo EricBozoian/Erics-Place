@@ -272,7 +272,7 @@
       "distanceMiles": 16,
       "description": "Live performances of classic movie songs.",
       "sourceUrl": "https://majestictheatre.net/event/songs-of-the-silver-screen-1930-1975/",
-      "verifiedOn": "2026-12-25",
+      "verifiedOn": "2026-12-29",
       "status": "active",
       "startDate": "2027-01-09",
       "endDate": null,
@@ -535,7 +535,7 @@
       "description": "Majestic Theatre",
       "sourceUrl": "https://majestictheatre.net/event/songs-of-the-silver-screen-1930-1975/",
       "verifiedOn": "2026-12-29",
-      "status": "active",
+      "status": "duplicate",
       "startDate": "2027-01-09",
       "endDate": null,
       "startTime": null,
@@ -554,7 +554,7 @@
       "town": "Derry, NH",
       "venue": "Derry Opera House",
       "address": "29 West Broadway, Derry, NH",
-      "distanceMiles": null,
+      "distanceMiles": 20,
       "description": "Derry Opera House",
       "sourceUrl": "https://majestictheatre.net/event/roald-dahls-willy-wonka-jr/",
       "verifiedOn": "2026-12-29",
@@ -646,7 +646,7 @@
       "town": "Derry, NH",
       "venue": "Derry Opera House",
       "address": "29 West Broadway, Derry, NH",
-      "distanceMiles": null,
+      "distanceMiles": 20,
       "description": "Derry Opera House",
       "sourceUrl": "https://majestictheatre.net/event/the-spongebob-musical-youth-edition/",
       "verifiedOn": "2026-12-29",
@@ -991,7 +991,7 @@
       "town": "Auburn, NH",
       "venue": "Massabesic Center",
       "address": "26 Audubon Way, Auburn, NH",
-      "distanceMiles": null,
+      "distanceMiles": 20,
       "description": "Massabesic Center",
       "sourceUrl": "https://nhaudubon.org/event/vanishing-nature-exhibit-dec-2026/",
       "verifiedOn": "2026-12-29",
@@ -1014,7 +1014,7 @@
       "town": "Auburn, NH",
       "venue": "Massabesic Center",
       "address": "26 Audubon Way, Auburn, NH",
-      "distanceMiles": null,
+      "distanceMiles": 20,
       "description": "Massabesic Center",
       "sourceUrl": "https://nhaudubon.org/event/vanishing-nature-exhibit-jan-2/",
       "verifiedOn": "2026-12-29",
@@ -1060,7 +1060,7 @@
       "town": "Swanzey, NH",
       "venue": "Dillant-Hopkins Airport",
       "address": "80 Airport Road, Swanzey, NH",
-      "distanceMiles": null,
+      "distanceMiles": 33,
       "description": "Dillant-Hopkins Airport",
       "sourceUrl": "https://harriscenter.org/events/birding-the-dillant-hopkins-airport-january-2027/",
       "verifiedOn": "2026-12-29",
@@ -1129,7 +1129,7 @@
       "town": "Peterborough, NH",
       "venue": "Post & Beam Brewing",
       "address": "40 Grove Street, Peterborough, NH",
-      "distanceMiles": null,
+      "distanceMiles": 16,
       "description": "Post & Beam Brewing",
       "sourceUrl": "https://harriscenter.org/events/nature-on-tap-trivia-night-january-2027/",
       "verifiedOn": "2026-12-29",
@@ -1221,7 +1221,7 @@
       "town": "Mason, NH",
       "venue": "Mason",
       "address": "",
-      "distanceMiles": null,
+      "distanceMiles": 9,
       "description": "Mason",
       "sourceUrl": "https://harriscenter.org/events/historical-tour-mason-quarry/",
       "verifiedOn": "2026-12-29",
@@ -1336,7 +1336,7 @@
       "town": "Greenfield, NH",
       "venue": "Crotched Mountain Accessible Trails",
       "address": "1 Verney Drive, Greenfield, NH",
-      "distanceMiles": null,
+      "distanceMiles": 13,
       "description": "Crotched Mountain Accessible Trails",
       "sourceUrl": "https://harriscenter.org/events/easygoing-hike-at-crotched-mountain-january-2027/",
       "verifiedOn": "2026-12-29",
@@ -1382,7 +1382,7 @@
       "town": "Peterborough, NH",
       "venue": "Hiroshi Land",
       "address": "Route 137, Peterborough, NH",
-      "distanceMiles": null,
+      "distanceMiles": 16,
       "description": "Hiroshi Land",
       "sourceUrl": "https://harriscenter.org/events/lgbtqia-winter-exploration-at-the-hiroshi-land/",
       "verifiedOn": "2026-12-29",
@@ -1520,7 +1520,7 @@
       "town": "Keene, NH",
       "venue": "Putnam Theater at Keene State College",
       "address": "Wyman Way, Keene, NH",
-      "distanceMiles": null,
+      "distanceMiles": 32,
       "description": "Putnam Theater at Keene State College",
       "sourceUrl": "https://harriscenter.org/events/invitation-to-wonder/",
       "verifiedOn": "2026-12-29",
@@ -1543,7 +1543,7 @@
       "town": "Rindge, NH",
       "venue": "Cathedral of the Pines",
       "address": "10 Hale Hill Rd, Rindge, NH",
-      "distanceMiles": null,
+      "distanceMiles": 22,
       "description": "Cathedral of the Pines",
       "sourceUrl": "https://harriscenter.org/events/east-trails-hike-at-cathedral-of-the-pines/",
       "verifiedOn": "2026-12-29",
@@ -1635,7 +1635,7 @@
       "town": "Peterborough, NH",
       "venue": "Cranberry Meadow Pond Trail",
       "address": "Cheney Avenue, Peterborough, NH",
-      "distanceMiles": null,
+      "distanceMiles": 16,
       "description": "Cranberry Meadow Pond Trail",
       "sourceUrl": "https://harriscenter.org/events/easygoing-hike-on-the-cranberry-meadow-pond-trail/",
       "verifiedOn": "2026-12-29",
@@ -1796,7 +1796,7 @@
       "town": "Dover, NH",
       "venue": "Children’s Museum of New Hampshire",
       "address": "6 Washington St., Dover, NH",
-      "distanceMiles": null,
+      "distanceMiles": 49,
       "description": "Children’s Museum of New Hampshire",
       "sourceUrl": "https://www.portsmouthnh.com/event/family-new-years-eve-celebration-at-the-childrens-museum-3/2026-12-31/1/",
       "verifiedOn": "2026-12-29",
@@ -1819,7 +1819,7 @@
       "town": "Dover, NH",
       "venue": "Children’s Museum of New Hampshire",
       "address": "6 Washington St., Dover, NH",
-      "distanceMiles": null,
+      "distanceMiles": 49,
       "description": "Children’s Museum of New Hampshire",
       "sourceUrl": "https://www.portsmouthnh.com/event/family-new-years-eve-celebration-at-the-childrens-museum-3/2026-12-31/2/",
       "verifiedOn": "2026-12-29",
@@ -1934,7 +1934,7 @@
       "town": "Kittery, ME",
       "venue": "Blue Mermaid",
       "address": "10 Shapleigh Road, Kittery, ME",
-      "distanceMiles": null,
+      "distanceMiles": 51,
       "description": "Blue Mermaid",
       "sourceUrl": "https://www.portsmouthnh.com/event/new-years-eve-dinner-live-music-by-roots-rhythm-dub-at-the-blue-mermaid/",
       "verifiedOn": "2026-12-29",
@@ -1980,7 +1980,7 @@
       "town": "Dover, NH",
       "venue": "The Strand",
       "address": "20 Third St, Dover, NH",
-      "distanceMiles": null,
+      "distanceMiles": 49,
       "description": "The Strand",
       "sourceUrl": "https://www.portsmouthnh.com/event/stagedoor-speakeasy-a-1920s-new-years-eve-gala-at-the-strand/",
       "verifiedOn": "2026-12-29",
@@ -2049,7 +2049,7 @@
       "town": "Newmarket, NH",
       "venue": "The Stone Church",
       "address": "5 Granite St., Newmarket, NH",
-      "distanceMiles": null,
+      "distanceMiles": 41,
       "description": "The Stone Church",
       "sourceUrl": "https://www.portsmouthnh.com/event/let-it-shine-a-nye-celebration-with-not-fade-away-band-at-the-stone-church/",
       "verifiedOn": "2026-12-29",
@@ -2072,7 +2072,7 @@
       "town": "Newmarket, NH",
       "venue": "Rockingham Ballroom",
       "address": "22 Ash Swamp Road, Newmarket, NH",
-      "distanceMiles": null,
+      "distanceMiles": 41,
       "description": "Rockingham Ballroom",
       "sourceUrl": "https://www.portsmouthnh.com/event/a-new-years-eve-celebration-with-the-midtown-horns-special-guest-artist-danielle-andrews-at-the-rockingham-ballroom/",
       "verifiedOn": "2026-12-29",
@@ -2233,7 +2233,7 @@
       "town": "Newmarket, NH",
       "venue": "The Stone Church",
       "address": "5 Granite St., Newmarket, NH",
-      "distanceMiles": null,
+      "distanceMiles": 41,
       "description": "The Stone Church",
       "sourceUrl": "https://www.portsmouthnh.com/event/slow-cooker-sessions-at-the-stone-church/2027-01-03/",
       "verifiedOn": "2026-12-29",
@@ -2256,7 +2256,7 @@
       "town": "Dover, NH",
       "venue": "Dover Elks",
       "address": "282 Durham Road, Dover, NH",
-      "distanceMiles": null,
+      "distanceMiles": 49,
       "description": "Dover Elks",
       "sourceUrl": "https://www.portsmouthnh.com/event/country-line-dance-classes-in-dover/2027-01-04/",
       "verifiedOn": "2026-12-29",
@@ -2302,7 +2302,7 @@
       "town": "Exeter, NH",
       "venue": "The Word Barn",
       "address": "66 Newfields Road, Exeter, NH",
-      "distanceMiles": null,
+      "distanceMiles": 40,
       "description": "The Word Barn",
       "sourceUrl": "https://www.portsmouthnh.com/event/old-time-jam-with-betsy-green-at-the-word-barn-5-2-2-2-2/",
       "verifiedOn": "2026-12-29",
@@ -2322,10 +2322,10 @@
       "id": "auto-a38b6f904079629de93e",
       "title": "Beginner swing dancing class at The Dance Hall",
       "category": "Classes & workshops",
-      "town": "Kittery, NH",
+      "town": "Kittery, ME",
       "venue": "The Dance Hall",
-      "address": "7 Walker St., Kittery, NH",
-      "distanceMiles": null,
+      "address": "7 Walker St., Kittery, ME",
+      "distanceMiles": 51,
       "description": "The Dance Hall",
       "sourceUrl": "https://www.portsmouthnh.com/event/beginner-swing-dancing-class-7-week-series/",
       "verifiedOn": "2026-12-29",
@@ -6943,11 +6943,356 @@
       "notes": "",
       "origin": "montshire.org/calendar/",
       "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-16061a670fb17da068ca",
+      "title": "Camp ENCORE! Summer Sessions",
+      "category": "Music & theater",
+      "town": "Portsmouth, NH",
+      "venue": "Prescott Park",
+      "address": "105 Marcy St, Portsmouth, NH",
+      "distanceMiles": 50,
+      "description": "Prescott Park",
+      "sourceUrl": "https://www.prescottpark.org/event/camp-encore-summer-sessions/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-06-15",
+      "endDate": "2027-08-22",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.prescottpark.org/events",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-6194b588f59332fa2ec7",
+      "title": "Fundamentals of Hardscape: A Hands-On Certificate Course",
+      "category": "Classes & workshops",
+      "town": "Concord, NH",
+      "venue": "Concord",
+      "address": "NHTI 31 College Drive, Concord, NH",
+      "distanceMiles": 28,
+      "description": "NHTI 31 College Drive",
+      "sourceUrl": "https://extension.unh.edu/event/2027/01/fundamentals-hardscape-hands-certificate-course",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-08",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "extension.unh.edu/events",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-291519f0e8da4d8708d4",
+      "title": "2027 NH 4-H Volunteer Leaders Conference",
+      "category": "Classes & workshops",
+      "town": "Plymouth, NH",
+      "venue": "Plymouth",
+      "address": "The Common Man Inn & Spa Plymouth, Plymouth, NH",
+      "distanceMiles": null,
+      "description": "The Common Man Inn & Spa Plymouth",
+      "sourceUrl": "https://extension.unh.edu/event/2024/04/nh-4-h-volunteer-leaders-conference-2024",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-04-09",
+      "endDate": "2027-04-11",
+      "startTime": null,
+      "endTime": null,
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "extension.unh.edu/events",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-eaf968bbe57cfc987bb4",
+      "title": "Full Day Winter Wildlife Tracking Workshop (Hancock)",
+      "category": "Classes & workshops",
+      "town": "Hancock, NH",
+      "venue": "Hancock",
+      "address": "Harris Center for Conservation Education, Hancock, NH",
+      "distanceMiles": 21,
+      "description": "Harris Center for Conservation Education",
+      "sourceUrl": "https://extension.unh.edu/event/2027/01/full-day-winter-wildlife-tracking-workshop-hancock",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-15",
+      "endDate": null,
+      "startTime": null,
+      "endTime": null,
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "extension.unh.edu/events",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-2e4b2e991d88d3c5873a",
+      "title": "Juston McKinney’s Comedy Year in Review 2026",
+      "category": "Music & theater",
+      "town": "Lebanon, NH",
+      "venue": "Lebanon Opera House",
+      "address": "51 N. Park Street Lebanon, NH 03766, Lebanon, NH",
+      "distanceMiles": 62,
+      "description": "Lebanon Opera House",
+      "sourceUrl": "https://lebanonoperahouse.org/events/juston-mckinney-2026/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-08",
+      "endDate": null,
+      "startTime": "19:30",
+      "endTime": "21:30",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "lebanonoperahouse.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-34d497e271d78142e3ae",
+      "title": "Winter Concert",
+      "category": "Music & theater",
+      "town": "Lebanon, NH",
+      "venue": "Lebanon Opera House",
+      "address": "51 N. Park Street Lebanon, NH 03766, Lebanon, NH",
+      "distanceMiles": 62,
+      "description": "Lebanon Opera House",
+      "sourceUrl": "https://lebanonoperahouse.org/events/uvcb-winter-27/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-10",
+      "endDate": null,
+      "startTime": "15:00",
+      "endTime": "17:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "lebanonoperahouse.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-61b33726d303417a1273",
+      "title": "Twilight",
+      "category": "Music & theater",
+      "town": "Lebanon, NH",
+      "venue": "Lebanon Opera House",
+      "address": "51 N. Park Street Lebanon, NH 03766, Lebanon, NH",
+      "distanceMiles": 62,
+      "description": "Lebanon Opera House",
+      "sourceUrl": "https://lebanonoperahouse.org/events/twilight/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-14",
+      "endDate": null,
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "lebanonoperahouse.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-117ffb7ac88c2c6af27b",
+      "title": "The Super Mario Bros. Movie",
+      "category": "Music & theater",
+      "town": "Lebanon, NH",
+      "venue": "Lebanon Opera House",
+      "address": "51 N. Park Street Lebanon, NH 03766, Lebanon, NH",
+      "distanceMiles": 62,
+      "description": "Lebanon Opera House",
+      "sourceUrl": "https://lebanonoperahouse.org/events/mario-bros-movie/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-23",
+      "endDate": null,
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "lebanonoperahouse.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-d678df996f34556df757",
+      "title": "The Rocky Horror Picture Show",
+      "category": "Music & theater",
+      "town": "Lebanon, NH",
+      "venue": "Lebanon Opera House",
+      "address": "51 N. Park Street Lebanon, NH 03766, Lebanon, NH",
+      "distanceMiles": 62,
+      "description": "Lebanon Opera House",
+      "sourceUrl": "https://lebanonoperahouse.org/events/rocky-horror/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-30",
+      "endDate": null,
+      "startTime": "21:00",
+      "endTime": "23:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "lebanonoperahouse.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-e6445437712bc4f9ad0f",
+      "title": "Holiday Closure",
+      "category": "Museums & culture",
+      "town": "Clinton, MA",
+      "venue": "The Icon Museum and Study Center",
+      "address": "203 Union St, Clinton, MA",
+      "distanceMiles": 30,
+      "description": "The Icon Museum and Study Center",
+      "sourceUrl": "https://www.iconmuseum.org/event/holiday-closure/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2026-12-24",
+      "endDate": "2027-01-01",
+      "startTime": "00:00",
+      "endTime": "23:59",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.iconmuseum.org/calendar/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-77541b06f5c03b0ffa32",
+      "title": "Free First Sunday: Glitz and Glitter",
+      "category": "Museums & culture",
+      "town": "Clinton, MA",
+      "venue": "The Icon Museum and Study Center",
+      "address": "203 Union St, Clinton, MA",
+      "distanceMiles": 30,
+      "description": "The Icon Museum and Study Center",
+      "sourceUrl": "https://www.iconmuseum.org/event/free-first-sunday-glitz-and-glitter/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-03",
+      "endDate": null,
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.iconmuseum.org/calendar/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-2c84c9c284b22e4e7db3",
+      "title": "Afternoon with the Author: Justin Willson",
+      "category": "Museums & culture",
+      "town": "Clinton, MA",
+      "venue": "The Icon Museum and Study Center",
+      "address": "203 Union St, Clinton, MA",
+      "distanceMiles": 30,
+      "description": "The Icon Museum and Study Center",
+      "sourceUrl": "https://www.iconmuseum.org/event/afternoon-with-the-author-justin-willson/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-16",
+      "endDate": null,
+      "startTime": "13:00",
+      "endTime": "14:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.iconmuseum.org/calendar/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-6c2a1695aed1aa69f239",
+      "title": "Hybrid Contemporary Russian Literature Book Group",
+      "category": "Museums & culture",
+      "town": "Clinton, MA",
+      "venue": "Virtual",
+      "address": "203 Union St, Clinton, MA",
+      "distanceMiles": 30,
+      "description": "Virtual",
+      "sourceUrl": "https://www.iconmuseum.org/event/hybrid-contemporary-russian-literature-book-group-11/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2027-01-31",
+      "endDate": null,
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.iconmuseum.org/calendar/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-1e96520f57f2a2709f09",
+      "title": "Holiday Lights Spectacular",
+      "category": "Outdoors & nature",
+      "town": "Providence, RI",
+      "venue": "Roger Williams Park Zoo",
+      "address": "1000 Elmwood Avenue, Providence, RI",
+      "distanceMiles": 75,
+      "description": "Roger Williams Park Zoo",
+      "sourceUrl": "https://www.rwpzoo.org/event/holiday-lights-spectacular/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2026-11-27",
+      "endDate": "2027-01-03",
+      "startTime": "17:00",
+      "endTime": "21:30",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.rwpzoo.org/events/",
+      "addedOn": "2026-12-29"
+    },
+    {
+      "id": "auto-b0ac6a1651c9f9d316a0",
+      "title": "$10 Thursday Zoo Admission",
+      "category": "Outdoors & nature",
+      "town": "Providence, RI",
+      "venue": "Roger Williams Park Zoo",
+      "address": "1000 Elmwood Avenue, Providence, RI",
+      "distanceMiles": 75,
+      "description": "Roger Williams Park Zoo",
+      "sourceUrl": "https://www.rwpzoo.org/event/10-thursday-zoo-admission/",
+      "verifiedOn": "2026-12-29",
+      "status": "active",
+      "startDate": "2026-09-24",
+      "endDate": "2026-12-31",
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "price": null,
+      "priceLabel": "See organizer",
+      "priceUnit": "person",
+      "notes": "",
+      "origin": "www.rwpzoo.org/events/",
+      "addedOn": "2026-12-29"
     }
   ],
   "scan": {
-    "at": "2026-12-29T08:10-05:00",
-    "ok": 18,
+    "at": "2026-12-29T08:13-05:00",
+    "ok": 28,
     "sources": [
       {
         "source": "shakermuseum.org/events/",
@@ -6968,14 +7313,14 @@
         "rejected": 0
       },
       {
-        "source": "currier.org/calendar/",
-        "state": "HTTP 404",
+        "source": "www.currier.org/",
+        "state": "ok",
         "found": 0,
         "rejected": 0
       },
       {
-        "source": "see-sciencecenter.org/events/",
-        "state": "HTTP 404",
+        "source": "see-sciencecenter.org/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -6992,14 +7337,14 @@
         "rejected": 0
       },
       {
-        "source": "downtownnashua.org/events/",
-        "state": "HTTP 404",
+        "source": "downtownnashua.org/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
       {
-        "source": "www.nashualibrary.org/events/",
-        "state": "HTTP 404",
+        "source": "www.nashualibrary.org/9/Events",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7010,8 +7355,8 @@
         "rejected": 0
       },
       {
-        "source": "www.milford.nh.gov/calendar",
-        "state": "HTTP 404",
+        "source": "www.milford.nh.gov/recreation",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7022,8 +7367,8 @@
         "rejected": 0
       },
       {
-        "source": "wadleighlibrary.org/events/",
-        "state": "HTTP 404",
+        "source": "milfordnhfarmersmarket.com/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7034,8 +7379,8 @@
         "rejected": 0
       },
       {
-        "source": "labellewinery.com/public-events/",
-        "state": "HTTP 404",
+        "source": "labellewinery.com/winery-hosted-events-calendar/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7070,8 +7415,8 @@
         "rejected": 0
       },
       {
-        "source": "www.beaverbrook.org/events/",
-        "state": "HTTP 404",
+        "source": "www.beaverbrook.org/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7082,8 +7427,8 @@
         "rejected": 0
       },
       {
-        "source": "www.starhop.com/events",
-        "state": "HTTP 404",
+        "source": "www.starhop.com/super-stellar-fridays",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7094,26 +7439,26 @@
         "rejected": 2
       },
       {
-        "source": "www.nhhistory.org/events",
-        "state": "HTTP 404",
+        "source": "www.nhhistory.org/Visit/Programs-Events-Calendar",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
       {
-        "source": "intownconcord.org/events/",
-        "state": "HTTP 404",
+        "source": "members.intownconcord.org/events",
+        "state": "HTTP 403",
         "found": 0,
         "rejected": 0
       },
       {
         "source": "www.nhms.com/events/",
-        "state": "no usable event data",
+        "state": "ok",
         "found": 0,
         "rejected": 0
       },
       {
         "source": "www.shakers.org/events/",
-        "state": "no usable event data",
+        "state": "ok",
         "found": 0,
         "rejected": 0
       },
@@ -7130,8 +7475,8 @@
         "rejected": 0
       },
       {
-        "source": "theparktheatre.org/events/",
-        "state": "HTTP 404",
+        "source": "theparktheatre.org/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7173,9 +7518,9 @@
       },
       {
         "source": "www.prescottpark.org/events",
-        "state": "no usable event data",
-        "found": 0,
-        "rejected": 0
+        "state": "ok",
+        "found": 1,
+        "rejected": 1
       },
       {
         "source": "www.seacoastsciencecenter.org/events/",
@@ -7191,13 +7536,13 @@
       },
       {
         "source": "extension.unh.edu/events",
-        "state": "no usable event data",
-        "found": 0,
-        "rejected": 0
+        "state": "ok",
+        "found": 3,
+        "rejected": 1
       },
       {
-        "source": "thefells.org/calendar/",
-        "state": "HTTP 404",
+        "source": "thefells.org/view-by-date/",
+        "state": "ok",
         "found": 0,
         "rejected": 0
       },
@@ -7214,8 +7559,8 @@
         "rejected": 0
       },
       {
-        "source": "www.wrightmuseum.org/events/",
-        "state": "HTTP 404",
+        "source": "wrightmuseum.org/museum-events/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7226,10 +7571,10 @@
         "rejected": 0
       },
       {
-        "source": "www.tinmountain.org/events/",
-        "state": "HTTP 404",
+        "source": "tinmountain.org/what-we-do/program-and-event-calendar-listing.html",
+        "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 5
       },
       {
         "source": "www.loonmtn.com/events",
@@ -7245,8 +7590,8 @@
       },
       {
         "source": "lebanonoperahouse.org/events/",
-        "state": "no usable event data",
-        "found": 0,
+        "state": "ok",
+        "found": 5,
         "rejected": 0
       },
       {
@@ -7283,7 +7628,7 @@
         "source": "grotonhill.org/concerts/",
         "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 3
       },
       {
         "source": "butterflyplace-ma.com/",
@@ -7298,10 +7643,10 @@
         "rejected": 0
       },
       {
-        "source": "www.iconmuseum.org/events/",
-        "state": "HTTP 404",
-        "found": 0,
-        "rejected": 0
+        "source": "www.iconmuseum.org/calendar/",
+        "state": "ok",
+        "found": 4,
+        "rejected": 1
       },
       {
         "source": "nebg.org/events/",
@@ -7358,8 +7703,8 @@
         "rejected": 0
       },
       {
-        "source": "www.mfa.org/calendar",
-        "state": "HTTP 404",
+        "source": "www.mfa.org/programs/gallery-tours-and-talks",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7379,7 +7724,7 @@
         "source": "www.icaboston.org/calendar/",
         "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 5
       },
       {
         "source": "www.bostonathenaeum.org/events/",
@@ -7406,8 +7751,8 @@
         "rejected": 0
       },
       {
-        "source": "coolidge.org/programs",
-        "state": "HTTP 404",
+        "source": "coolidge.org/films-events/upcoming-programs",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7436,20 +7781,20 @@
         "rejected": 0
       },
       {
-        "source": "www.passim.org/live-music/events/",
-        "state": "HTTP 404",
+        "source": "www.passim.org/",
+        "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 4
       },
       {
-        "source": "brattlefilm.org/calendar/",
-        "state": "HTTP 404",
+        "source": "brattlefilm.org/",
+        "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 4
       },
       {
-        "source": "artsatthearmory.org/events/",
-        "state": "HTTP 404",
+        "source": "artsatthearmory.org/",
+        "state": "no usable event data",
         "found": 0,
         "rejected": 0
       },
@@ -7460,8 +7805,8 @@
         "rejected": 0
       },
       {
-        "source": "www.salem.org/events/",
-        "state": "HTTP 404",
+        "source": "www.salem.org/",
+        "state": "TimeoutError",
         "found": 0,
         "rejected": 0
       },
@@ -7491,15 +7836,15 @@
       },
       {
         "source": "portlandovations.org/events/",
-        "state": "no usable event data",
+        "state": "ok",
         "found": 0,
-        "rejected": 0
+        "rejected": 4
       },
       {
         "source": "www.thedancehallkittery.org/events",
         "state": "no usable event data",
         "found": 0,
-        "rejected": 0
+        "rejected": 5
       },
       {
         "source": "www.brattleboromuseum.org/calendar/",
@@ -7533,8 +7878,8 @@
       },
       {
         "source": "www.rwpzoo.org/events/",
-        "state": "no usable event data",
-        "found": 0,
+        "state": "ok",
+        "found": 2,
         "rejected": 0
       },
       {
@@ -7550,10 +7895,10 @@
         "rejected": 0
       }
     ],
-    "added": 284,
-    "changed": 3,
+    "added": 15,
+    "changed": 6,
     "cancelled": 0,
     "archived": 0,
-    "lastSuccess": "2026-12-29T08:10-05:00"
+    "lastSuccess": "2026-12-29T08:13-05:00"
   }
 }
